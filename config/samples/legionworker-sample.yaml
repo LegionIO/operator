@@ -1,0 +1,22 @@
+apiVersion: legionio.dev/v1alpha1
+kind: LegionWorker
+metadata:
+  name: legion-core
+  namespace: legionio
+spec:
+  replicas: 2
+  roleProfile: core
+  extensions:
+    - lex-node
+    - lex-tasker
+    - lex-health
+  resources:
+    requests:
+      cpu: "250m"
+      memory: "512Mi"
+    limits:
+      cpu: "1000m"
+      memory: "2Gi"
+  rabbitmq:
+    host: rabbitmq.legionio.svc
+    port: 5672

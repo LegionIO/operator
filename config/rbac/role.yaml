@@ -1,0 +1,42 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: legion-operator-role
+  labels:
+    app.kubernetes.io/name: legion-operator
+    app.kubernetes.io/component: controller
+rules:
+  # LegionWorker CRD
+  - apiGroups: [legionio.dev]
+    resources: [legionworkers]
+    verbs: [get, list, watch, create, update, patch, delete]
+  - apiGroups: [legionio.dev]
+    resources: [legionworkers/status]
+    verbs: [get, update, patch]
+  - apiGroups: [legionio.dev]
+    resources: [legionworkers/finalizers]
+    verbs: [update]
+  # Deployments
+  - apiGroups: [apps]
+    resources: [deployments]
+    verbs: [get, list, watch, create, update, patch, delete]
+  # Services
+  - apiGroups: [""]
+    resources: [services]
+    verbs: [get, list, watch, create, update, patch, delete]
+  # ConfigMaps
+  - apiGroups: [""]
+    resources: [configmaps]
+    verbs: [get, list, watch, create, update, patch, delete]
+  # Secrets (read-only: operator reads RabbitMQ credentials, does not manage them)
+  - apiGroups: [""]
+    resources: [secrets]
+    verbs: [get, list, watch]
+  # Pods (for status inspection)
+  - apiGroups: [""]
+    resources: [pods]
+    verbs: [get, list, watch]
+  # Events
+  - apiGroups: [""]
+    resources: [events]
+    verbs: [create, patch]
